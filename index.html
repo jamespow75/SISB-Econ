@@ -70,6 +70,9 @@ select:disabled{background:#f5f7fa;color:#9aabb8;cursor:not-allowed}
 
 .video-wrap{position:relative;padding-bottom:56.25%;height:0;border-radius:11px;overflow:hidden;margin-bottom:20px;background:#000}
 .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+.quiz-video{margin-bottom:20px}
+.quiz-video .video-wrap{margin-bottom:0}
+.quiz-video-title{font-size:13px;font-weight:900;color:#002F6C;margin-bottom:8px}
 .quiz-meta{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
 .badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .badge-blue{background:#e0edf6;color:#008BCC}
@@ -238,6 +241,12 @@ select:disabled{background:#f5f7fa;color:#9aabb8;cursor:not-allowed}
 <!-- ═══ SCREEN 4: Quiz ═══ -->
 <div class="screen" id="screenQuiz">
   <div class="card">
+    <div class="quiz-video">
+      <div class="quiz-video-title">Need to check the video again?</div>
+      <div class="video-wrap">
+        <iframe id="ytPlayerQuiz" src="" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
     <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
     <div class="question-num" id="questionNum"></div>
     <div class="question-text" id="questionText"></div>
@@ -452,7 +461,7 @@ async function onClassChange(){
       studentList.forEach((s,i)=>{
         const opt=document.createElement('option');
         opt.value=i;
-        opt.textContent=`${s.nickname} (${s.full_name})`;
+        opt.textContent=s.nickname;
         selStudent.appendChild(opt);
       });
       selStudent.disabled=false;
@@ -564,6 +573,7 @@ async function selectQuiz(quizId){
   document.getElementById('vTopicBadge').textContent=currentQuiz.topic;
   document.getElementById('vQuizId').textContent='Quiz '+currentQuiz.quiz_id;
   document.getElementById('ytPlayer').src=ytEmbed(currentQuiz.youtube_url);
+  document.getElementById('ytPlayerQuiz').src=ytEmbed(currentQuiz.youtube_url);
   const btn=document.getElementById('startQuizBtn');
   btn.disabled=true; btn.textContent='Loading questions…';
   showScreen('screenVideo');
